@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║    MYSPACE-STYLE PROFILE PAGE — STARTER TEMPLATE FROM CONOR      ║
+  ║                                                                  ║
+  ║ HI CUTIE HERE'S HOW TO USE THIS FILE                             ║
+  ║  ─────────────────────────────────────────────────────────────   ║
+  ║  1. Open this file in any text editor (Notepad, TextEdit,        ║
+  ║     VS Code, etc.)                                               ║
+  ║  2. Search for every place that says "INSERT YOURS" — that's     ║
+  ║     where you put your own stuff.                                ║
+  ║  3. Save the file, then open it in a browser to preview.         ║
+  ║  4. To put it online, see the HOSTING section at the bottom.     ║
+  ║                                                                  ║
+  ║  You don't need to know how to code. Just replace the text       ║
+  ║  between the quotes or between the tags. Instructions are        ║
+  ║  written right next to each spot.                                ║
+  ╚══════════════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PAGE TITLE
+       This shows up in the browser tab.
+       Replace "My Profile" with your name or whatever you want.
+  ════════════════════════════════════════════════════════════════ -->
+  <title>INSERT YOURS — My Profile</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FONT
+       Using Arial/Helvetica by default (classic MySpace feel).
+       If you want a custom Google Font, replace the link below and
+       update font-family in the CSS. Otherwise leave this alone.
+  ════════════════════════════════════════════════════════════════ -->
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet"> -->
+
+  <style>
+    /* ================================================================
+       COLORS — change these to retheme the whole page at once
+       ================================================================
+       --header-blue   : the blue color used on card/table header bars
+       --section-orange: the tan/orange used on section bars (Blurbs etc.)
+       --section-title : the orange used on "About me:" / "Who I'd like to meet:" labels
+       --link-color    : the blue used on all hyperlinks
+       --page-bg       : the background of the whole page
+       --card-bg       : the background inside cards/panels
+    ================================================================ */
+    :root {
+      --header-blue:    #3d7bbf;
+      --section-orange: #cc9966;
+      --section-title:  #cc6600;
+      --link-color:     #0a5bd8;
+      --page-bg:        #d4d0c8; /* classic windows gray — change to any color or "white" */
+      --card-bg:        #ffffff;
+      --table-row-bg:   #ddeeff;
+      --table-head-bg:  #b8d4ef;
+      --border-color:   #000000;
+    }
+
+    /* ================================================================
+       BASE RESET — leave this alone
+    ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      color: #111;
+      /* ──────────────────────────────────────────────────────────────
+         BACKGROUND
+         Default: solid gray (classic MySpace default look).
+
+         To use a SOLID COLOR:
+           background: #ff0000;   ← replace with any hex color
+
+         To use a TILING IMAGE (like old MySpace) copy and paste (replace) the "background" section below:
+           background-image: url('your-background.gif');
+           background-repeat: repeat;
+         (Upload your gif/image to the same folder as this file)
+      ────────────────────────────────────────────────────────────── */
+      background: var(--page-bg);
+      min-height: 100vh;
+      padding: 20px 0 60px;
+      display: grid;
+      place-items: center;
+    }
+
+    a { color: var(--link-color); text-decoration: underline; }
+    img { max-width: 100%; height: auto; }
+
+    /* ── Page canvas don't touchie ─────────────────────────────────────────────── */
+    .page {
+      width: min(820px, calc(100vw - 20px));
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    }
+
+    /* ── Two-column body don't touchie unless you know what ur doing ─────────────────────────────────────────── */
+    .body {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 12px;
+      padding: 12px;
+    }
+    @media (max-width: 700px) {
+      .body { grid-template-columns: 1fr; }
+      .friends { grid-template-columns: repeat(2,1fr) !important; }
+    }
+
+    /* ── Cards (white boxes with borders) ───────────────────────── */
+    .card {
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+    }
+
+    /* ── Blue header bar (used on cards + tables) ────────────────── */
+    .card-head,
+    .table-head {
+      background: var(--header-blue);
+      color: #fff;
+      border-bottom: 1px solid #2a5a9a;
+      padding: 5px 8px;
+      font-weight: 700;
+    }
+
+    /* ── Orange/tan section bar (Blurbs, Top 8, etc.) ───────────── */
+    .section-bar {
+      background: var(--section-orange);
+      color: #fff;
+      border: 1px solid var(--border-color);
+      border-bottom: 1px solid #b07030;
+      padding: 5px 8px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .section-body {
+      border: 1px solid var(--border-color);
+      border-top: 0;
+      padding: 10px;
+      background: var(--card-bg);
+      line-height: 1.5;
+    }
+
+    .section-body-title {
+      font-weight: 700;
+      color: var(--section-title);
+    }
+
+    /* ── Profile card ────────────────────────────────────────────── */
+    .profile-name {
+      padding: 8px 10px 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .profile-body {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .profile-image img {
+      border: 4px solid #fff;
+      outline: 1px solid #000;
+      width: 130px;
+      display: block;
+    }
+
+    .profile-links {
+      border-top: 1px dashed #b7c2cc;
+      padding: 7px 10px;
+      font-weight: 700;
+    }
+
+    /* ── Contact card ────────────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .contact-grid a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    /* ── Blue interest/detail tables ─────────────────────────────── */
+    .blue-table-wrap {
+      border: 1px solid var(--border-color);
+      margin-top: 12px;
+      background: var(--card-bg);
+    }
+
+    .blue-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--table-row-bg);
+    }
+
+    .blue-table-wrap th,
+    .blue-table-wrap td {
+      border: 1px solid #b0c4d8;
+      padding: 7px 8px;
+      vertical-align: top;
+    }
+
+    .blue-table-wrap th {
+      width: 100px;
+      background: var(--table-head-bg);
+      color: #1a3a5c;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    /* ── Blog / entries ──────────────────────────────────────────── */
+    .blog {
+      border: 1px solid var(--border-color);
+      padding: 10px;
+      margin-top: 12px;
+      background: var(--card-bg);
+      line-height: 1.6;
+    }
+
+    .blog-entry { margin: 4px 0; }
+
+    /* ── Badges row ──────────────────────────────────────────────── */
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+      align-items: center;
+    }
+
+    /* ── Top 8 / Friends grid ────────────────────────────────────── */
+    .friends {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-top: 0;
+    }
+
+    .friend {
+      text-align: center;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .friend-label {
+      display: block;
+      min-height: 3.2em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .friend-img {
+      border: 3px solid #fff;
+      outline: 1px solid #000;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .view-all {
+      text-align: center;
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-top: 0;
+      background: var(--card-bg);
+    }
+
+    /* ── Optional music player embed ─────────────────────────────── */
+    .player-wrap {
+      margin-top: 12px;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────────── */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 12px;
+      background: #f5f5f5;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+<div class="page">
+  <div class="body">
+
+    <!-- ╔══════════════════════════════════════════════════════════╗
+         ║                    LEFT COLUMN                          ║
+         ╚══════════════════════════════════════════════════════════╝ -->
+    <aside>
+
+      <!-- ─────────────────────────────────────────────────────────
+           PROFILE CARD
+      ───────────────────────────────────────────────────────────── -->
+      <section class="card">
+
+        <!-- YOUR NAME
+             Replace "Your Name" with your name or username. -->
+        <div class="profile-name">INSERT YOURS — Your Name</div>
+
+        <div class="profile-body">
+
+          <!-- PROFILE PHOTO
+               1. Save your photo as a .jpg or .png in the same
+                  folder as this HTML file.
+               2. Replace "photo.jpg" below with your filename. Careful if it's in a subfolder to include that i.e. /images/profile.jpg
+               3. If you don't want a photo, delete the whole
+                  <div class="profile-image">...</div> block. -->
+          <div class="profile-image">
+            <img src="INSERT YOURS — photo.jpg" alt="My photo"
+                 style="background:#ddd;min-height:100px;">
+            <!-- Example: src="profile.jpg" -->
+          </div>
+
+          <div class="profile-text">
+
+            <!-- QUOTE / MOOD
+                 The text that shows up at the top of your profile.
+                 Replace the quote below with anything you want. -->
+            <b>"INSERT YOURS — your quote or mood here"</b>
+            <br><br>
+
+            <!-- BASIC INFO
+                 Fill in whatever you want. Delete any lines you
+                 don't want. You can add more lines too. -->
+            INSERT YOURS — your city, state<br>
+            United States<br>
+            <br>
+
+            <!-- ONLINE NOW GIF
+                 This gif is included in the package (onlinenow.gif).
+                 Keep it in the same folder as this HTML file and it
+                 will show up automatically.
+                 To remove it, delete the <img> line below. -->
+            <img src="onlinenow.gif" style="width:100px;" alt="Online Now">
+
+          </div>
+        </div>
+
+        <!-- LINKS BAR
+             These show up as the "View My: Pics | Videos" style links.
+             Replace the href="" values with your actual URLs.
+             Delete any <a> tags you don't need.
+             Add more with: <a href="URL">Label</a> -->
+        <div class="profile-links">
+          View My:
+          <a href="INSERT YOURS — https://instagram.com/yourhandle" target="_blank">Pics</a> |
+          <a href="INSERT YOURS — https://youtube.com/@yourchannel" target="_blank">Videos</a> |
+          <a href="INSERT YOURS — https://yourwebsite.com" target="_blank">Website</a>
+        </div>
+
+      </section>
+
+
+      <!-- ─────────────────────────────────────────────────────────
+           CONTACT / LINKS CARD
+           List however many links you want. Each one is one <a> tag.
+           Format: <a href="YOUR URL">Label</a>
+           Delete any you don't use. Add more the same way.
+      ───────────────────────────────────────────────────────────── -->
+      <section class="card" style="margin-top:12px;">
+        <div class="card-head">&nbsp;&nbsp;Contacting INSERT YOURS — Your Name</div>
+        <div class="contact-grid">
+
+          <!-- SOCIAL / PLATFORM LINKS
+               Replace each href with your real URL.
+               Replace the label text with whatever you want to call it.
+               Delete rows you don't use. Copy a row to add more. -->
+          <a href="INSERT YOURS — https://instagram.com/yourhandle" target="_blank">Instagram</a>
+          <a href="INSERT YOURS — https://tiktok.com/@yourhandle" target="_blank">TikTok</a>
+          <a href="INSERT YOURS — https://twitter.com/yourhandle" target="_blank">Twitter / X</a>
+          <a href="INSERT YOURS — https://youtube.com/@yourchannel" target="_blank">YouTube</a>
+          <a href="INSERT YOURS — https://spotify.com" target="_blank">Spotify</a>
+          <a href="INSERT YOURS — https://yourwebsite.com" target="_blank">Website</a>
+
+          <!-- EMAIL (click to copy)
+               Replace the email address in BOTH spots below —
+               one in the visible text, one in the script at the bottom. -->
+          <div style="grid-column: 1 / -1; margin-top:4px;">
+            <span id="email-copy" style="cursor:pointer; text-decoration:underline; color:var(--link-color);">
+              INSERT YOURS — youremail@example.com
+            </span>
+            <div id="email-feedback" style="font-size:11px; color:green; height:14px; margin-top:2px;"></div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ─────────────────────────────────────────────────────────
+           MUSIC PLAYER (optional)
+           Paste an embed code from Spotify, Bandcamp, SoundCloud,
+           YouTube, or anywhere that gives you an <iframe> embed.
+
+           To use it:
+           1. Go to the music platform
+           2. Find the "Share" or "Embed" option on a song/album
+           3. Copy the <iframe> code they give you
+           4. Paste it to replace the placeholder below
+
+           To remove the player entirely, delete this whole block.
+      ───────────────────────────────────────────────────────────── -->
+      <div class="player-wrap">
+        <!-- INSERT YOURS — paste your embed <iframe> here (not within the < - - and - - > markings!!!) -->
+        <!-- Example (Bandcamp):
+        <iframe style="border:0;width:100%;height:42px;"
+          src="https://bandcamp.com/EmbeddedPlayer/track=YOURTRACKID/size=small/bgcol=ffffff/linkcol=0687f5/transparent=true/"
+          seamless><a href="https://YOURNAME.bandcamp.com/track/YOURTRACK">Song Title by You</a></iframe>
+        -->
+        <!-- Example (Spotify):
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/YOURTRACKID"
+          width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media"
+          loading="lazy"></iframe>
+        -->
+      </div>
+
+
+      <!-- ─────────────────────────────────────────────────────────
+           INTERESTS TABLE
+           Each row is a <tr> with a <th> (label) and <td> (content).
+           Change the labels and content to whatever you want.
+           Add more rows by copying a <tr>...</tr> block.
+           Delete rows you don't want.
+      ───────────────────────────────────────────────────────────── -->
+      <section class="blue-table-wrap">
+        <div class="table-head">&nbsp;&nbsp;INSERT YOURS — Your Name's Interests</div>
+        <table>
+          <tr>
+            <th>General</th>
+            <!-- Replace the content between <td> and </td> -->
+            <td>INSERT YOURS — coffee, making lists, going outside sometimes</td>
+          </tr>
+          <tr>
+            <th>Music</th>
+            <td>INSERT YOURS — <a href="https://yourprofile.com">link to your playlist or likes</a></td>
+          </tr>
+          <tr>
+            <th>Movies</th>
+            <td>INSERT YOURS — your current favorite film</td>
+          </tr>
+          <!-- Add a row: copy the block below and fill it in -->
+      
+          <tr>
+            <th>Books</th>
+            <td>INSERT YOURS — what you're reading</td>
+          </tr>
+        
+          <tr>
+            <th>Other</th>
+            <td>INSERT YOURS — anything else</td>
+          </tr>
+        </table>
+      </section>
+
+
+      <!-- ─────────────────────────────────────────────────────────
+           DETAILS TABLE
+           Same format as Interests — change labels and content freely.
+      ───────────────────────────────────────────────────────────── -->
+      <section class="blue-table-wrap">
+        <div class="table-head">&nbsp;&nbsp;INSERT YOURS — Your Name's Details</div>
+        <table>
+          <tr><th>Status:</th><td>INSERT YOURS — single / taken / it's complicated</td></tr>
+          <tr><th>Here for:</th><td>INSERT YOURS — networking / friends / chaos</td></tr>
+          <tr><th>Hometown:</th><td>INSERT YOURS — your city</td></tr>
+          <tr><th>Occupation:</th><td>INSERT YOURS — <a href="#">what you do</a></td></tr>
+          <!-- Add more rows the same way, or delete any you don't want -->
+        </table>
+      </section>
+
+    </aside>
+
+
+    <!-- ╔══════════════════════════════════════════════════════════╗
+         ║                   RIGHT COLUMN                          ║
+         ╚══════════════════════════════════════════════════════════╝ -->
+    <section>
+
+      <!-- ─────────────────────────────────────────────────────────
+           BANNER IMAGE (optional)
+           The wide image at the top of the right column.
+           Save an image to your folder and replace "banner.gif"
+           with your filename. Any size works — it stretches to fit.
+           To remove it, delete this <img> tag entirely.
+      ───────────────────────────────────────────────────────────── -->
+      <img src="INSERT YOURS — banner.gif" alt="Banner"
+           style="width:100%;display:block;border:0;"
+           onerror="this.style.display='none'">
+      <!-- The onerror above hides it automatically if the image isn't found yet -->
+
+
+      <!-- ─────────────────────────────────────────────────────────
+           BLOG / LATEST POSTS (optional — removed by default)
+           If you want a blog section, un-comment the block below
+           by removing the opening "< !--" and closing "-- >" lines.
+
+           Option A — type your posts manually (simplest):
+             Replace the title and URL in each <div class="blog-entry"> line.
+             Copy that line to add more posts.
+
+           Option B — auto-load from an RSS feed (Substack, WordPress, etc.):
+             See the <script> section at the very bottom of this file.
+      ───────────────────────────────────────────────────────────── -->
+      <!--
+      <div class="blog">
+        <b>INSERT YOURS — Latest Blog Entries</b><br>
+        <div class="blog-entry">
+          ✎ <a href="INSERT YOURS — https://yourblog.com/post1" target="_blank">INSERT YOURS — Post Title One</a>
+        </div>
+        <div class="blog-entry">
+          ✎ <a href="INSERT YOURS — https://yourblog.com/post2" target="_blank">INSERT YOURS — Post Title Two</a>
+        </div>
+        <div class="blog-entry">
+          ✎ <a href="INSERT YOURS — https://yourblog.com/post3" target="_blank">INSERT YOURS — Post Title Three</a>
+        </div>
+        [<a href="INSERT YOURS — https://yourblog.com" target="_blank">View All Blog Entries</a>]
+      </div>
+      -->
+
+
+      <!-- ─────────────────────────────────────────────────────────
+           BADGES (optional)
+           Old-school 88x31 web badges. Tons of them exist online.
+           Save badge images to your folder and reference them below.
+           Delete any you don't want. The whole block is optional.
+      ───────────────────────────────────────────────────────────── -->
+      <div class="badges">
+        <!-- INSERT YOURS — <img src="badge1.gif" alt=""> -->
+        <!-- INSERT YOURS — <img src="badge2.gif" alt=""> -->
+        <!-- Find free badges at: https://cyber.dabamos.de/88x31/ -->
+      </div>
+
+
+      <!-- ─────────────────────────────────────────────────────────
+           ABOUT ME
+      ───────────────────────────────────────────────────────────── -->
+      <div class="section-bar">INSERT YOURS — Your Name's Blurbs</div>
+      <div class="section-body">
+        <span class="section-body-title">About me:</span><br>
+        <!-- Replace this with anything — HTML is fine here too -->
+        INSERT YOURS — Write something about yourself. You can use
+        <b>bold</b>, <i>italic</i>, or just plain text. As long or
+        short as you want.
+      </div>
+
+      <div class="section-bar" style="margin-top:0; border-top:0;">Who I'd like to meet</div>
+      <div class="section-body">
+        INSERT YOURS — Describe who you want to connect with.
+      </div>
+
+
+      <!-- ─────────────────────────────────────────────────────────
+           TOP 8 — Customizable Grid
+           ─────────────────────────────────────────────────────────
+           This can be ANYTHING you want:
+             • Your 8 best friends (with their photos)
+             • Your 8 favorite albums (with cover art)
+             • Your 8 favorite movies / books / games / places
+             • A mix of all of the above — no rules!
+
+           HOW TO FILL IN EACH SLOT:
+           ─────────────────────────
+           Each slot looks like this:
+
+             <div class="friend">
+               <a href="URL" class="friend-label" target="_blank">Label text</a>
+               <a href="URL" target="_blank">
+                 <img src="image.jpg" class="friend-img" alt="Description">
+               </a>
+             </div>
+
+           • Replace URL with the link you want (their profile, the album on Spotify, etc.)
+             If you don't want a link, remove the <a href...> tags and keep just the text/img.
+           • Replace "Label text" with the name (person's name, album title, etc.)
+           • Replace "image.jpg" with your image filename
+             (save the image in the same folder as this HTML file)
+           • You can use any image from the web by pasting its full URL:
+             src="https://example.com/someimage.jpg"
+
+           To add more than 8: copy a <div class="friend">...</div> block.
+           To show fewer than 8: delete the ones you don't want.
+           The grid auto-adjusts.
+      ───────────────────────────────────────────────────────────── -->
+      <div class="section-bar">INSERT YOURS — Top 8 (rename this: "My Favorite Albums", "My Friends", etc.)</div>
+      <div class="friends">
+
+        <!-- SLOT 1 -->
+        <div class="friend">
+          <a href="INSERT YOURS — https://link-to-thing.com" class="friend-label" target="_blank">
+            INSERT YOURS — Name or Title
+          </a>
+          <a href="INSERT YOURS — https://link-to-thing.com" target="_blank">
+            <img src="INSERT YOURS — image1.jpg" class="friend-img"
+                 alt="INSERT YOURS — description"
+                 onerror="this.style.background='#ddd';this.style.height='100px'">
+          </a>
+        </div>
+
+        <!-- SLOT 2 -->
+        <div class="friend">
+          <a href="INSERT YOURS — https://link-to-thing.com" class="friend-label" target="_blank">
+            INSERT YOURS — Name or Title
+          </a>
+          <a href="INSERT YOURS — https://link-to-thing.com" target="_blank">
+            <img src="INSERT YOURS — image2.jpg" class="friend-img"
+                 alt="INSERT YOURS — description"
+                 onerror="this.style.background='#ddd';this.style.height='100px'">
+          </a>
+        </div>
+
+        <!-- SLOT 3 -->
+        <div class="friend">
+          <a href="INSERT YOURS — https://link-to-thing.com" class="friend-label" target="_blank">
+            INSERT YOURS — Name or Title
+          </a>
+          <a href="INSERT YOURS — https://link-to-thing.com" target="_blank">
+            <img src="INSERT YOURS — image3.jpg" class="friend-img"
+                 alt="INSERT YOURS — description"
+                 onerror="this.style.background='#ddd';this.style.height='100px'">
+          </a>
+        </div>
+
+        <!-- SLOT 4 -->
+        <div class="friend">
+          <a href="INSERT YOURS — https://link-to-thing.com" class="friend-label" target="_blank">
+            INSERT YOURS — Name or Title
+          </a>
+          <a href="INSERT YOURS — https://link-to-thing.com" target="_blank">
+            <img src="INSERT YOURS — image4.jpg" class="friend-img"
+                 alt="INSERT YOURS — description"
+                 onerror="this.style.background='#ddd';this.style.height='100px'">
+          </a>
+        </div>
+
+        <!-- SLOT 5 -->
+        <div class="friend">
+          <a href="INSERT YOURS — https://link-to-thing.com" class="friend-label" target="_blank">
+            INSERT YOURS — Name or Title
+          </a>
+          <a href="INSERT YOURS — https://link-to-thing.com" target="_blank">
+            <img src="INSERT YOURS — image5.jpg" class="friend-img"
+                 alt="INSERT YOURS — description"
+                 onerror="this.style.background='#ddd';this.style.height='100px'">
+          </a>
+        </div>
+
+        <!-- SLOT 6 -->
+        <div class="friend">
+          <a href="INSERT YOURS — https://link-to-thing.com" class="friend-label" target="_blank">
+            INSERT YOURS — Name or Title
+          </a>
+          <a href="INSERT YOURS — https://link-to-thing.com" target="_blank">
+            <img src="INSERT YOURS — image6.jpg" class="friend-img"
+                 alt="INSERT YOURS — description"
+                 onerror="this.style.background='#ddd';this.style.height='100px'">
+          </a>
+        </div>
+
+        <!-- SLOT 7 -->
+        <div class="friend">
+          <a href="INSERT YOURS — https://link-to-thing.com" class="friend-label" target="_blank">
+            INSERT YOURS — Name or Title
+          </a>
+          <a href="INSERT YOURS — https://link-to-thing.com" target="_blank">
+            <img src="INSERT YOURS — image7.jpg" class="friend-img"
+                 alt="INSERT YOURS — description"
+                 onerror="this.style.background='#ddd';this.style.height='100px'">
+          </a>
+        </div>
+
+        <!-- SLOT 8 -->
+        <div class="friend">
+          <a href="INSERT YOURS — https://link-to-thing.com" class="friend-label" target="_blank">
+            INSERT YOURS — Name or Title
+          </a>
+          <a href="INSERT YOURS — https://link-to-thing.com" target="_blank">
+            <img src="INSERT YOURS — image8.jpg" class="friend-img"
+                 alt="INSERT YOURS — description"
+                 onerror="this.style.background='#ddd';this.style.height='100px'">
+          </a>
+        </div>
+
+      </div><!-- end .friends -->
+
+      <!-- Optional: link to see more (delete if you don't want it) -->
+      <div class="view-all">
+        <a href="INSERT YOURS — https://link-to-more.com" target="_blank">View All →</a>
+      </div>
+
+    </section>
+  </div><!-- end .body -->
+
+
+  <!-- ─────────────────────────────────────────────────────────────
+       FOOTER
+       Change "Made with ♥ by Your Name" to whatever you want.
+       Or delete the footer entirely by removing this <footer> block.
+  ───────────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    Made with ♥ by <a href="http://conor.bio">Conor</a>
+  </footer>
+
+</div><!-- end .page -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     JAVASCRIPT — click-to-copy email + optional RSS blog feed
+     You probably don't need to touch this section unless you want
+     the auto-loading blog (see OPTION B below).
+════════════════════════════════════════════════════════════════════ -->
+<script>
+  // ── Click-to-copy email ────────────────────────────────────────
+  // Replace 'youremail@example.com' with your actual email address.
+  const EMAIL = 'INSERT YOURS — youremail@example.com';
+
+  const emailSpan    = document.getElementById('email-copy');
+  const emailFeedback = document.getElementById('email-feedback');
+
+  if (emailSpan) {
+    emailSpan.addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+        emailFeedback.textContent = 'Email copied!';
+        setTimeout(() => { emailFeedback.textContent = ''; }, 2000);
+      } catch (err) {
+        // Fallback for older browsers
+        const ta = document.createElement('textarea');
+        ta.value = EMAIL;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); emailFeedback.textContent = 'Email copied!'; }
+        catch (e) { emailFeedback.textContent = 'Copy failed — email shown above'; }
+        setTimeout(() => { emailFeedback.textContent = ''; }, 2000);
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // ── OPTION B: Auto-load blog from RSS ─────────────────────────
+  // To use this:
+  // 1. Go to your blog (Substack, WordPress, etc.) and find your RSS URL.
+  //    Substack example: https://YOURNAME.substack.com/feed
+  //    WordPress example: https://YOURSITE.com/feed
+  // 2. Replace the RSS_URL below with yours.
+  // 3. In the HTML above, delete the manual blog entries and
+  //    un-comment the <div id="blog-entries"> line.
+  // 4. Delete the <!-- and --> around the code block below.
+
+  /*
+  const RSS_URL = 'INSERT YOURS — https://YOURNAME.substack.com/feed';
+  const blogContainer = document.getElementById('blog-entries');
+
+  if (blogContainer) {
+    const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(RSS_URL);
+    fetch(apiUrl)
+      .then(r => r.json())
+      .then(data => {
+        if (!data.items || !data.items.length) {
+          blogContainer.textContent = 'No posts found.';
+          return;
+        }
+        blogContainer.innerHTML = '';
+        data.items.slice(0, 4).forEach(item => {
+          const d = item.pubDate ? new Date(item.pubDate).toLocaleDateString() : '';
+          const el = document.createElement('div');
+          el.className = 'blog-entry';
+          el.innerHTML = '✎ ' + (d ? d + ' – ' : '') +
+            '<a href="' + item.link + '" target="_blank" rel="noopener">' + item.title + '</a>';
+          blogContainer.appendChild(el);
+        });
+      })
+      .catch(() => { blogContainer.textContent = "Couldn't load blog feed."; });
+  }
+  */
+</script>
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  HOSTING — how to put this page online for free
+  ═══════════════════════════════════════════════════════════════════
+
+  OPTION 1 — GitHub Pages (free, easy, recommended)
+  ────────────────────────────────────────────────
+  1. Create a free account at https://github.com
+  2. Click the + icon → "New repository"
+  3. Name it anything (e.g. "my-profile"), make it Public, click Create
+  4. Upload this HTML file (and any images) by clicking "Add file" → "Upload files"
+  5. Go to Settings → Pages → under "Source" select "Deploy from branch" → main → / (root)
+  6. Click Save. GitHub will give you a URL like:
+       https://YOURUSERNAME.github.io/my-profile/myspace-shell.html
+  7. Share that URL with anyone!
+
+  OPTION 2 — Neocities (free, very retro-web appropriate, I love this shit personally!!!!!
+  ────────────────────────────────────────────────────────
+  1. Create a free account at https://neocities.org
+  2. Rename this file to index.html (or upload it as-is)
+  3. Drag and drop it + your images into your Neocities dashboard
+  4. Your page is live at https://YOURUSERNAME.neocities.org
+
+  OPTION 3 — Just share the file
+  ────────────────────────────────
+  You don't HAVE to host it. You can just send someone the .html file
+  and they can open it in their browser and it works (images won't load
+  unless they're in the same folder, but everything else will).
+  ═══════════════════════════════════════════════════════════════════
+
+  Yay! Thank you for visiting and using this :) Let me know what you think of it @conorthaxter
+-->
+
+</body>
+</html>
